@@ -21,7 +21,7 @@ description: Home layout
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap">
     <link rel="stylesheet" href="{{ template_asset('design-styles/design-vars.css') }}">
-    <link rel="stylesheet" href="{{ template_asset('css/tale.css') }}?v=1">
+    <link rel="stylesheet" href="{{ template_asset('css/tale.css') }}?v=2">
 </head>
 <body class="Tale">
     <header class="tale-topbar">
@@ -38,7 +38,7 @@ description: Home layout
         </div>
     </header>
 
-    <section class="tale-hero" style="background-image:url('{{ template_asset('img/home.jpg') }}')">
+    <section class="tale-hero" style="background-image:url('{{ template_asset('img/home.jpg') }}?v=2')">
         <div class="tale-hero-inner">
             <h1 class="edit element tale-masthead" id="master-header" field="logo-top" rel="global">
                 <a href="{{ site_url() }}">
