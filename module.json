@@ -1,0 +1,11 @@
+{
+    "name": "Tale",
+    "alias": "tale",
+    "description": "Tale \u2014 a travel template, standalone child of the Base template.",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\Tale\\Providers\\TaleTemplateServiceProvider"
+    ],
+    "files": []
+}

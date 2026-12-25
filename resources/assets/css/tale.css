@@ -1,0 +1,419 @@
+/* =============================================================================
+   Tale — standalone travel template.
+   Ported from the legacy Tale (liteness family) css/style.css identity rules.
+   Grid rewritten to self-contained flex layout (no Bootstrap-3 .mw-ui-row /
+   .container collisions with Base's Bootstrap 5). Scoped to body.Tale.
+   ============================================================================= */
+
+body.Tale {
+    margin: 0;
+    font-family: var(--mw-font-family-sans-serif, "Lato", sans-serif);
+    color: var(--mw-body-color, #747474);
+    background-color: #f0f3f5;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.Tale h1,
+body.Tale h2,
+body.Tale h3,
+body.Tale h4,
+body.Tale h5,
+body.Tale h6 {
+    font-family: var(--mw-font-family-sans-serif, "Lato", sans-serif);
+    font-weight: 300;
+    color: var(--mw-heading-color, #333);
+}
+
+body.Tale p {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+body.Tale img {
+    max-width: 100%;
+    height: auto;
+    border: 0;
+}
+
+body.Tale a {
+    color: var(--mw-link-color, #2a608b);
+    text-decoration: none;
+}
+
+body.Tale a:hover,
+body.Tale a:focus {
+    color: var(--mw-link-hover-color, #2974ab);
+}
+
+.tale-wrap {
+    max-width: 970px;
+    width: 92%;
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------- Top bar */
+.tale-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: var(--mw-header-background-color, #fff);
+    z-index: 1000;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.34);
+}
+
+.tale-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.tale-logo,
+.tale-logo .module-logo,
+.tale-logo img {
+    max-height: 70px;
+    vertical-align: middle;
+}
+
+.tale-logo .module-logo {
+    text-decoration: none !important;
+}
+
+/* Menu module output */
+.tale-nav .module-navigation-default {
+    padding: 0;
+    margin: 0;
+}
+
+.tale-nav .module-navigation-default ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tale-nav .module-navigation-default > ul {
+    display: flex;
+    align-items: center;
+}
+
+.tale-nav .module-navigation-default li {
+    position: relative;
+}
+
+/* Dropdowns stay hidden until hover/focus (keeps the 70px bar intact) */
+.tale-nav .module-navigation-default > ul > li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 9;
+}
+
+.tale-nav .module-navigation-default > ul > li > ul > li ul {
+    top: 0;
+    left: 100%;
+}
+
+.tale-nav .module-navigation-default li:hover > ul,
+.tale-nav .module-navigation-default li:focus-within > ul {
+    display: block;
+}
+
+.tale-nav .module-navigation-default > ul > li {
+    margin-right: 12px;
+}
+
+.tale-nav .module-navigation-default > ul > li:last-child {
+    margin-right: 0;
+}
+
+.tale-nav .module-navigation-default a {
+    color: var(--mw-header-link-color, #111);
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 0;
+}
+
+.tale-nav .module-navigation-default > ul > li > a {
+    display: block;
+    padding: 24px 16px;
+    line-height: 22px;
+}
+
+.tale-nav .module-navigation-default > ul > li > a:hover,
+.tale-nav .module-navigation-default a.active {
+    color: var(--mw-header-link-hover-color, #2974ab);
+    opacity: 0.85;
+}
+
+.tale-nav .module-navigation-default > ul > li > ul {
+    background-color: #fff;
+    box-shadow: 0 3px 6px -3px #000;
+    text-align: left;
+}
+
+.tale-nav .module-navigation-default > ul > li > ul a {
+    min-width: 175px;
+    padding: 10px 22px;
+}
+
+/* Mobile menu toggle */
+.tale-nav-toggle {
+    display: none;
+    width: 30px;
+    height: 24px;
+    position: relative;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.tale-nav-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: #303030;
+    position: absolute;
+    left: 0;
+    transition: all 0.22s;
+}
+
+.tale-nav-toggle span:nth-child(1) { top: 2px; }
+.tale-nav-toggle span:nth-child(2) { top: 11px; }
+.tale-nav-toggle span:nth-child(3) { top: 20px; }
+
+/* ----------------------------------------------------------------- Hero */
+.tale-hero {
+    margin-top: 70px;
+    min-height: 460px;
+    background-color: #464653;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.tale-hero-inner {
+    width: 100%;
+    padding: 30px 15px;
+}
+
+.tale-masthead {
+    margin: 0;
+    font-weight: 400;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.tale-masthead a {
+    text-decoration: none;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.tale-masthead span {
+    display: block;
+    font-size: 60px;
+    line-height: 1.05;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.tale-masthead small {
+    display: block;
+    font-size: 24px;
+    font-weight: 300;
+    padding-top: 10px;
+    color: #fff;
+}
+
+/* ----------------------------------------------------------------- Main */
+.tale-main {
+    position: relative;
+    z-index: 9;
+    padding: 30px 0 10px;
+}
+
+.tale-box {
+    position: relative;
+    background-color: var(--mw-section-background-color, #fff);
+    box-shadow: 0 2px 3px rgba(17, 17, 17, 0.25);
+    min-height: 500px;
+    padding: 75px;
+}
+
+.tale-quote {
+    max-width: 658px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 24px;
+}
+
+.tale-quote h2 {
+    padding-bottom: 5px;
+    margin: 0 0 5px;
+    font-size: 30px;
+}
+
+.tale-quote hr {
+    max-width: 150px;
+    margin: 25px auto;
+    border: 0;
+    border-top: 1px solid rgba(194, 194, 194, 0.38);
+}
+
+.tale-quote p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: justify;
+}
+
+.tale-box p a {
+    color: var(--mw-link-color, #2a608b);
+    text-decoration: underline;
+}
+
+.tale-products {
+    max-width: 700px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* Product module price/button identity (square buttons, uppercase) */
+.tale-products .product-price-holder .btn,
+.tale-products .btn-action {
+    text-transform: uppercase;
+    font-size: 11px;
+    border-radius: 0;
+    background: var(--mw-btn-background-color, #555566);
+    border-color: var(--mw-btn-background-color, #555566);
+    color: var(--mw-btn-text-color, #fff);
+}
+
+.tale-products .product-price-holder .btn:hover,
+.tale-products .btn-action:hover {
+    background: var(--mw-btn-background-hover-color, #41414e);
+}
+
+/* ---------------------------------------------------------------- Footer */
+.tale-footer {
+    position: relative;
+    z-index: 9;
+    margin-top: 10px;
+    background: var(--mw-footer-primary-color, #fff);
+    border-top: 1px solid rgba(194, 194, 194, 0.38);
+}
+
+.tale-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tale-footer,
+.tale-footer p,
+.tale-copy {
+    font-size: 12px;
+    margin: 0;
+}
+
+.tale-copy p {
+    margin: 0;
+    color: var(--mw-footer-link-color, #adadad);
+    font-size: 12px;
+}
+
+.tale-powered {
+    font-size: 11px;
+    text-align: right;
+    color: var(--mw-footer-link-color, #adadad);
+}
+
+.tale-powered a {
+    color: var(--mw-footer-link-color, #adadad);
+}
+
+/* ------------------------------------------------------------ Responsive */
+@media (max-width: 992px) {
+    .tale-nav-toggle {
+        display: block;
+    }
+
+    .tale-nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        height: calc(100% - 70px);
+        background-color: #fff;
+        text-align: center;
+        transform: scale(0, 0);
+        opacity: 0;
+        transition: all 0.22s;
+        overflow-y: auto;
+    }
+
+    body.tale-menu-open .tale-nav {
+        transform: scale(1, 1);
+        opacity: 1;
+    }
+
+    .tale-nav .module-navigation-default > ul,
+    .tale-nav .module-navigation-default > ul > li ul {
+        display: block;
+        position: static;
+        box-shadow: none;
+    }
+
+    .tale-nav .module-navigation-default > ul > li {
+        margin-right: 0;
+    }
+
+    .tale-nav .module-navigation-default > ul > li > a {
+        padding: 16px;
+    }
+
+    .tale-masthead span {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tale-box {
+        padding: 40px 24px;
+    }
+
+    .tale-footer-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .tale-powered {
+        text-align: center;
+    }
+}
+
+@media (max-width: 530px) {
+    .tale-box {
+        padding: 24px 16px;
+        box-shadow: none;
+    }
+
+    .tale-masthead span {
+        font-size: 34px;
+    }
+
+    .tale-hero {
+        min-height: 320px;
+    }
+}

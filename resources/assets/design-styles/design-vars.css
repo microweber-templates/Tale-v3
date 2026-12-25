@@ -1,0 +1,41 @@
+/* =============================================================================
+   Tale template — design tokens (design-vars layer).
+   Ported from the legacy Tale (liteness-family) css/style.css + css/colors.
+   Contains ONLY :root custom properties, mirroring the Base/Big
+   design-styles/design-vars.css token vocabulary.
+
+   Loaded by Base's master.blade.php as <link id="mw-template-design-vars-child">:
+   AFTER Base's default design-vars.css (so Tale's identity wins) and BEFORE the
+   saved colour scheme + live_edit.css (so user/Live-Edit edits override).
+   ============================================================================= */
+:root {
+    --mw-font-family-sans-serif: Lato, Helvetica, Arial, sans-serif;
+    --mw-primary-color: #2974ab;
+    --mw-body-color: #747474;
+    --mw-heading-color: #333333;
+    --mw-link-color: #2a608b;
+    --mw-link-hover-color: #2974ab;
+    --mw-background-color: #ffffff;
+    --mw-section-background-color: #ffffff;
+    --mw-text-on-dark-background-color: #ffffff;
+    --mw-header-background-color: #ffffff;
+    --mw-header-link-color: #111111;
+    --mw-header-link-hover-color: #2974ab;
+    --mw-footer-primary-color: #ffffff;
+    --mw-footer-link-color: #adadad;
+    --mw-footer-button-background-color: #555566;
+    --mw-footer-button-background-hover-color: #41414e;
+    --mw-btn-padding-block: 12px;
+    --mw-btn-padding-inline: 28px;
+    --mw-btn-background-color: #555566;
+    --mw-btn-background-hover-color: #41414e;
+    --mw-btn-border-color: #555566;
+    --mw-btn-text-color: #ffffff;
+    --mw-btn-secondary-background-color: #2974ab;
+    --mw-btn-secondary-background-hover-color: #2a608b;
+    --mw-btn-secondary-border-color: #2974ab;
+    --mw-btn-outline-background-hover-color: #2974ab;
+    --mw-btn-outline-text-color: #2974ab;
+    --mw-btn-outline-border-color: #2974ab;
+    --mw-btn-border-radius: 0;
+}
